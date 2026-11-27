@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pwince 🌷</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: #fff0f5;
+    background: radial-gradient(circle at top, #354438, #101710 50%, #070b08);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 18px;
+}
+
+.hidden { display: none !important; }
+
+h1 {
+    font-size: clamp(35px, 9vw, 55px);
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #c9b9c7;
+    line-height: 1.8;
+    max-width: 350px;
+    font-style: italic;
+}
+
+button {
+    padding: 14px 25px;
+    border: 1px solid #d59ab8;
+    border-radius: 40px;
+    background: #9b607b44;
+    color: #ffeaf3;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #ad6c8b;
+    transform: scale(1.04);
+}
+
+#garden {
+    position: relative;
+    width: 340px;
+    max-width: 95vw;
+    height: 350px;
+    margin: 25px auto 5px;
+    border-bottom: 1px solid #9cb78c33;
+}
+
+.flower {
+    position: absolute;
+    bottom: 0;
+    width: 40px;
+    cursor: pointer;
+    transform-origin: bottom;
+    animation: grow 1.5s ease-out backwards, sway 4s ease-in-out infinite 1.5s;
+}
+
+.flower:nth-child(1) { left: 8%; animation-delay: 0s, 1.5s; }
+.flower:nth-child(2) { left: 27%; animation-delay: .3s, 1.8s; }
+.flower:nth-child(3) { left: 47%; animation-delay: .6s, 2.1s; }
+.flower:nth-child(4) { left: 67%; animation-delay: .9s, 2.4s; }
+.flower:nth-child(5) { left: 83%; animation-delay: 1.2s, 2.7s; }
+
+@keyframes grow {
+    from { opacity: 0; transform: scaleY(0); }
+    to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes sway {
+    0%,100% { rotate: -2deg; }
+    50% { rotate: 2deg; }
+}
+
+.stem {
+    height: 150px;
+    width: 4px;
+    margin: auto;
+    background: linear-gradient(#91c28a,#355a3a);
+    border-radius: 5px;
+    position: relative;
+}
+
+.flower:nth-child(2) .stem { height: 190px; }
+.flower:nth-child(3) .stem { height: 230px; }
+.flower:nth-child(4) .stem { height: 175px; }
+.flower:nth-child(5) .stem { height: 210px; }
+
+.leaf {
+    position: absolute;
+    width: 27px;
+    height: 14px;
+    background: #679466;
+    border-radius: 100% 0;
+}
+
+.leaf.one {
+    top: 60%;
+    left: -24px;
+    transform: rotate(-20deg);
+}
+
+.leaf.two {
+    top: 40%;
+    right: -24px;
+    transform: rotate(60deg);
+}
+
+.head {
+    position: absolute;
+    top: -27px;
+    left: -18px;
+    width: 40px;
+    height: 40px;
+    animation: bloom 1.3s ease-out backwards;
+    animation-delay: inherit;
+}
+
+@keyframes bloom {
+    from { transform: scale(.1); }
+    to { transform: scale(1); }
+}
+
+.petal {
+    position: absolute;
+    width: 19px;
+    height: 26px;
+    left: 10px;
+    top: 0;
+    border-radius: 50%;
+    background: var(--color);
+    transform-origin: 50% 20px;
+    box-shadow: 0 0 13px var(--glow);
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-5px); }
+.petal:nth-child(2) { transform: rotate(60deg) translateY(-5px); }
+.petal:nth-child(3) { transform: rotate(120deg) translateY(-5px); }
+.petal:nth-child(4) { transform: rotate(180deg) translateY(-5px); }
+.petal:nth-child(5) { transform: rotate(240deg) translateY(-5px); }
+.petal:nth-child(6) { transform: rotate(300deg) translateY(-5px); }
+
+.center {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #ffe79b;
+    border-radius: 50%;
+    top: 14px;
+    left: 13px;
+    box-shadow: 0 0 12px #ffe79b;
+}
+
+#popup {
+    position: fixed;
+    inset: 0;
+    background: #050807e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 5;
+}
+
+.box {
+    background: linear-gradient(145deg,#253328,#19171d);
+    border: 1px solid #bd8ba6;
+    padding: 28px 22px;
+    border-radius: 22px;
+    max-width: 370px;
+    width: 100%;
+    box-shadow: 0 0 35px #dca6c522;
+    animation: appear .35s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#message {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 22px 0;
+}
+
+#letter {
+    text-align: left;
+    max-width: 440px;
+    font-size: 17px;
+    line-height: 1.95;
+    padding: 25px;
+    border: 1px solid #bd8ba6;
+    border-radius: 20px;
+    background: #ffffff08;
+}
+
+#finalScreen h1 { font-size: 38px; }
+
+.small {
+    font-size: 13px;
+    color: #aeb6aa;
+    margin-top: 22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section id="intro" class="screen">
+    <p style="letter-spacing:5px;color:#d6a5bd">A LITTLE SOMETHING</p>
+
+    <h1>A Garden<br>For My Pwince</h1>
+
+    <p class="subtitle">
+        I made you something.<br>
+        And for once, it doesn't involve me annoying you.
+    </p>
+
+    <br>
+    <button onclick="enterGarden()">Enter My Garden 🌷</button>
+
+    <p class="small">Made with an unreasonable amount of affection.</p>
+</section>
+
+<!-- GARDEN -->
+<section id="gardenScreen" class="screen hidden">
+
+    <h1 style="font-size:32px">Just For You</h1>
+
+    <p class="subtitle">
+        Five little flowers.<br>
+        Each one has something to tell you.<br>
+        Touch them, my Pwince.
+    </p>
+
+    <div id="garden">
+
+        <div class="flower" onclick="openFlower(0)" style="--color:#edabc9;--glow:#ffb9dc">
+            <div class="head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf one"></div></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(1)" style="--color:#c6a7f2;--glow:#d6b5ff">
+            <div class="head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf two"></div></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(2)" style="--color:#f5d58d;--glow:#ffe7a8">
+            <div class="head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf one"></div></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(3)" style="--color:#edaaa0;--glow:#ffc0b4">
+            <div class="head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf two"></div></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(4)" style="--color:#a9d6b0;--glow:#baffc7">
+            <div class="head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf one"></div></div>
+        </div>
+
+    </div>
+
+    <p id="progress" class="subtitle">0 of 5 flowers discovered</p>
+
+    <button id="finish" class="hidden" onclick="showFinal()">
+        Open Your Last Surprise 💌
+    </button>
+
+</section>
+
+<!-- FLOWER MESSAGE -->
+<div id="popup" class="hidden">
+    <div class="box">
+        <p style="color:#d7a5bd;letter-spacing:3px">A LITTLE SECRET</p>
+        <h2 id="flowerTitle"></h2>
+        <p id="message"></p>
+        <button onclick="closePopup()">Back to my garden</button>
+    </div>
+</div>
+
+<!-- FINAL MESSAGE -->
+<section id="finalScreen" class="screen hidden">
+
+    <p style="letter-spacing:4px;color:#d7a5bd">JUST BETWEEN US</p>
+
+    <h1>Now, My Pwince...</h1>
+
+    <div id="letter">
+        I would bring you actual flowers, but knowing you, you'd probably start interrogating me about why I chose those particular ones, so I decided to take my chances with technology. 😭 Besides, ordinary flowers eventually die, and I wasn't really interested in giving you something that disappears after a few days. So I sat here, using my questionable technical abilities and an unreasonable amount of time, creating something that would always be yours. Something you could open whenever you're bored, whenever you miss me (which I strongly advise you to do frequently), or whenever you need a reminder that somewhere out here is a man who might just be a little too fond of you. And honestly, if I keep talking about you this way, people are going to start asking when the wedding is, and I fear I may not have the strongest defence. Anyway, consider this your very unofficial application for the position of favourite person, flower supplier, personal headache and possibly a lifetime appointment in your heart. Salary negotiable. Love, however, is looking increasingly non-negotiable.
+    </div>
+
+    <p class="subtitle" style="margin-top:25px">
+        Please don't let this application go unanswered.<br>
+        I have references. I am the reference.
+    </p>
+
+    <p style="color:#d7a5bd">— Your favourite headache.</p>
+
+</section>
+
+<script>
+
+const messages = [
+    {
+        title: "Flower One 🌷",
+        text: "I don't know how you managed to become this interesting to me, but I would like to formally complain. You have become a rather distracting part of my day."
+    },
+    {
+        title: "Flower Two 🌸",
+        text: "If I had a coin for every time you crossed my mind, I would probably have enough money to take you out. Unfortunately, I would still be thinking about you while paying."
+    },
+    {
+        title: "Flower Three ✨",
+        text: "I was going to act normal about you. That plan failed terribly. At this point, I deserve compensation for the amount of smiling at my phone you have caused."
+    },
+    {
+        title: "Flower Four 💌",
+        text: "I think we'd be an incredibly unserious couple. Beautiful, obviously. A little troublesome? Absolutely. But the kind of trouble I would willingly sign up for."
+    },
+    {
+        title: "Flower Five 💍",
+        text: "Somewhere between teasing you, making you smile and thinking about you way more than I probably should, you became someone I'd like to keep around for a very long time. Now don't let this flower get you too arrogant."
+    }
+];
+
+let found = new Set();
+
+function enterGarden() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("gardenScreen").classList.remove("hidden");
+}
+
+function openFlower(i) {
+    if (found.has(i)) return;
+
+    found.add(i);
+
+    document.getElementById("flowerTitle").innerText = messages[i].title;
+    document.getElementById("message").innerText = messages[i].text;
+    document.getElementById("popup").classList.remove("hidden");
+
+    document.getElementById("progress").innerText =
+        found.size + " of 5 flowers discovered";
+
+    if (found.size === 5) {
+        document.getElementById("finish").classList.remove("hidden");
+    }
+}
+
+function closePopup() {
+    document.getElementById("popup").classList.add("hidden");
+}
+
+function showFinal() {
+    document.getElementById("gardenScreen").classList.add("hidden");
+    document.getElementById("finalScreen").classList.remove("hidden");
+    window.scrollTo(0,0);
+}
+
+</script>
+
+</body>
+</html>
